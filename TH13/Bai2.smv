@@ -1,0 +1,18 @@
+MODULE main
+VAR
+  state : {idle, wait, grant, timeout};
+
+ASSIGN
+  init(state) := idle;
+  next(state) := case
+    state = idle    : {idle, wait};
+    state = wait    : {grant, timeout};
+    state = grant   : idle;
+    state = timeout : idle;
+  esac;
+
+-- Yeu cau A: moi lan vao wait, he thong cuoi cung phai toi grant
+LTLSPEC G (state = wait -> F (state = grant));
+
+-- Yeu cau B: moi lan vao wait, he thong cuoi cung phai toi grant hoac timeout
+LTLSPEC G (state = wait -> F (state = grant | state = timeout));

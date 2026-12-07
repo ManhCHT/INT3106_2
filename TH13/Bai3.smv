@@ -1,0 +1,20 @@
+MODULE main
+VAR
+  use_a : boolean;
+  use_b : boolean;
+
+ASSIGN
+  init(use_a) := FALSE;
+  init(use_b) := FALSE;
+
+  next(use_a) := case
+    use_a | use_b : FALSE;
+    TRUE          : {FALSE, TRUE};
+  esac;
+
+  next(use_b) := case
+    use_a | use_b : FALSE;
+    TRUE          : {FALSE, TRUE};
+  esac;
+
+INVARSPEC !(use_a & use_b);

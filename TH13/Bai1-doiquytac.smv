@@ -1,0 +1,17 @@
+MODULE main
+VAR
+  light : {red, green, yellow};
+
+ASSIGN
+  init(light) := red;
+  next(light) := case
+    light = red    : green;
+    light = green  : red;
+    light = yellow : red;
+  esac;
+
+-- Ngay sau den xanh phai la den vang
+LTLSPEC G (light = green -> X (light = yellow));
+
+-- Den xanh phai xuat hien vo han lan
+LTLSPEC G F (light = green);
